@@ -152,56 +152,48 @@ const CICDWorkflow = () => {
 
 
 interface Deployment {
- id: string;
- timestamp: string;
- branch: string;
- commit: string;
- message: string;
+  created: number;
+  branch?: string;
+  commit?: string;
+  message?: string;
 }
 
 export default function CICDOutput() {
- const [deployment, setDeployment] = useState<Deployment | null>(null);
- const [selectedValue, setSelectedValue] = useState('');
- const [count, setCount] = useState(0);
- const [isLoading, setIsLoading] = useState(true);
+  const [deployment, setDeployment] = useState<Deployment | null>(null);
+  const [status, setStatus] = useState("Checking the latest deployment…");
+  const [count, setCount] = useState(0);
 
- const fetchDeployments = async () => {
-   try {
-    const response = await fetch(`https://api.vercel.com/v6/deployments?teamId=${process.env.NEXT_PUBLIC_VERCEL_TEAM_ID}&projectId=${process.env.NEXT_PUBLIC_VERCEL_PROJECT_ID}`, {
-      headers: {
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_VERCEL_API_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
-    });
-     const data = await response.json();
-     if (data?.deployments?.[0]) {
-       const latest = data.deployments[0];
-       setDeployment({
-         id: latest.uid,
-         timestamp: new Date(latest.created).toLocaleString(),
-         branch: latest.meta?.githubCommitRef || 'main',
-         commit: latest.meta?.githubCommitMessage || 'Dropdown Component',
-         message: latest.meta?.githubCommitMessage || 'Interactive dropdown demo'
-       });
-     }
-   } catch (error) {
-     console.error('API Error:', error);
-   } finally {
-     setIsLoading(false);
-   }
- };
+  useEffect(() => {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
 
- useEffect(() => {
-   fetchDeployments();
-   const interval = setInterval(fetchDeployments, 30000);
-   return () => clearInterval(interval);
- }, []);
+    async function refresh() {
+      try {
+        const response = await fetch("/api/deployments", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (response.status === 503) {
+          setStatus("Live deployment updates are not configured.");
+          return;
+        }
+        if (!response.ok) throw new Error("Deployment unavailable");
+        const latest: Deployment | null = await response.json();
+        setDeployment(latest);
+        setStatus(latest ? "" : "No deployments found.");
+      } catch {
+        if (controller.signal.aborted) return;
+        setStatus("Couldn’t refresh deployment details. Retrying in 30 seconds.");
+      }
+      if (!controller.signal.aborted) timer = setTimeout(refresh, 30000);
+    }
 
- if (isLoading) return <div className="flex items-center justify-center min-h-screen">
- <div className="w-12 h-12 border-4 border-primary rounded-full animate-spin border-t-transparent">
- </div>
-</div>;
- if (!deployment) return <div>No deployments found</div>;
+    refresh();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, []);
 
  return (
    <main className="flex flex-col min-h-[80dvh] space-y-8 pt-1">
@@ -220,19 +212,25 @@ export default function CICDOutput() {
        <BlurFade delay={BLUR_FADE_DELAY * 3}>
        <CICDWorkflow />
          <Card className="p-6">
-           <div className="flex items-center justify-between mb-4">
-             <div className="flex items-center gap-2">
-               <GitCommit className="w-5 h-5" />
-               <span className="font-mono text-sm">{deployment.commit}</span>
-             </div>
-             <Badge variant="outline">{deployment.timestamp}</Badge>
-           </div>
-           <div className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
-             <GitBranch className="w-4 h-4" />
-             <span>{deployment.branch}</span>
-             <span className="mx-2">•</span>
-             <span>{deployment.message}</span>
-           </div>
+           {status && (
+             <p role="status" className="mb-4 text-sm text-muted-foreground">{status}</p>
+           )}
+           {deployment && (
+             <>
+               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                 <div className="flex items-center gap-2">
+                   <GitCommit className="size-5" />
+                   <span className="font-mono text-sm">{deployment.commit || "Latest deployment"}</span>
+                 </div>
+                 <Badge variant="outline">{new Date(deployment.created).toLocaleString()}</Badge>
+               </div>
+               <div className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
+                 {deployment.branch && <><GitBranch className="size-4 shrink-0" />{deployment.branch}</>}
+                 {deployment.branch && deployment.message && <span>•</span>}
+                 <span className="break-words min-w-0">{deployment.message}</span>
+               </div>
+             </>
+           )}
            <div className="relative">
              <div className="absolute -left-4 top-0 bottom-0 w-1 bg-gradient-to-r from-green-500 to-blue-500" />
              <div className="pl-4">

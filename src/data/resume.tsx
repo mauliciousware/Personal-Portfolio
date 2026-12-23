@@ -5,32 +5,19 @@ export const DATA = {
   name: "Shreemauli Raut",
   initials: "SR",
   url: "https://www.mauliciousware.com",
-  location: "Binghamton, NY",
-  locationLink: "https://maps.app.goo.gl/xFh2P25Ww8NRG3fB9",
+  location: "New York, NY",
+  locationLink: "https://www.google.com/maps/search/?api=1&query=New+York%2C+NY",
   description:
     "Software Engineer | Athlete",
   summary:
-    "I'm an international-level jump rope athlete and a Master's student in Computer Science at SUNY Binghamton, set to yeet my cap in May 2026. I run a [YouTube channel](https://www.youtube.com/@shreemauliraut4524) for coding and gaming, engage in hackathons, and at [Infosys](https://www.infosys.com/), I have solid experience working with a 'big' tech client (let's just say they're fruit-based). At [Wolfx](https://wolfx.io/), a startup where I navigated through chaos like it's just another Tuesday. When I'm not building software or practicing jump rope, you'll find me cruising with the [Bing Skate Club](https://careertools.binghamton.edu/organizations/binghamton-skate-club/).",
+    "I'm a software engineer based in New York. I build backend systems, AI-powered applications, and the occasional developer tool. At [Fermi Energy](https://www.fermienergy.com/), I built an AI assistant for battery manufacturing. At [Infosys](https://www.infosys.com/), I worked on search across half a million documents. I got my start building backend services at [Wolfx](https://wolfx.io/). I'm also pursuing a master's in computer science at SUNY Binghamton.\n\nOutside of engineering, I'm an international-level jump rope athlete. I make [YouTube videos](https://www.youtube.com/@shreemauliraut4524) about coding and gaming and spend a questionable amount of time tinkering with my home server. When I'm away from the keyboard, you'll probably find me skateboarding with the [Bing Skate Club](https://careertools.binghamton.edu/organizations/binghamton-skate-club/).",
   avatarUrl: "/me.jpg",
-  skills: [
-    "React",
-    "Next.js",
-    "Typescript",
-    "Node.js",
-    "Python",
-    "Rust",
-    "Postgres",
-    "GraphQL",
-    "Docker",
-    "Java",
-    "Kubernetes",
-  ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "https://drive.google.com/file/d/1r_oL5U6COtV8LiV5FzJEPw-w5XtKqGLo/view?usp=sharing", icon: NotebookIcon, label: "Resume" },
+    { href: "https://drive.google.com/file/d/1MHc21Bo5_AYmy4m3dnFmdCgYJOPL7Y-T/view?usp=sharing", icon: NotebookIcon, label: "Resume" },
   ],
   contact: {
-    email: "sraut2@binghamton.edu",
+    email: "shreemauli.raut07@gmail.com",
     tel: "",
     social: {
       GitHub: {
@@ -76,12 +63,16 @@ export const DATA = {
       href: "https://www.fermienergy.com/",
       badges: [],
       location: "New York, NY",
-      title: "Software Development Engineer",
+      title: "Software Engineer",
       logoUrl: "/FermiLogo.jpeg",
       start: "May 2025",
-      end: "Sep 2025",
-      description:
-        "I developed a real-time analytics dashboard for Fermi Energy’s Battery Intelligence Platform using Next.js and Node.js, enabling stakeholders to monitor production metrics and make data-driven decisions in EV battery manufacturing. I architected a GraphQL API layer to aggregate data from supply chain databases, optimizing query performance through batching and caching strategies and achieving a sustained 30 percent reduction in API response times. In collaboration with cross-functional teams, I transitioned legacy systems into a microservices architecture—maintaining over 30 RESTful APIs—which improved system scalability by 40 percent and reduced deployment time by 30 percent. Finally, I engineered Redis caching mechanisms to store frequently accessed data, reducing database load and improving page load times by 20 percent, ultimately delivering a smoother experience for engineers and analysts.",
+      end: "Dec 2026",
+      highlights: [
+        "Integrated an AI assistant into the Battery Intelligence Platform so teams could ask questions about manufacturing and supply chain data in plain English.",
+        "Built a retrieval-augmented generation (RAG) pipeline with LangChain, vector embeddings, and semantic search. Local inference kept sensitive data on-site.",
+        "Moved batch ingestion to an event-driven Apache Kafka pipeline, cutting ingestion latency by 15%.",
+        "Cached battery metrics and supply chain data in Redis, reducing dashboard load times by 20%.",
+      ],
     },
     {
       company: "Infosys",
@@ -92,38 +83,45 @@ export const DATA = {
       logoUrl: "/infosys_logo.jpeg",
       start: "Oct 2021",
       end: "Jun 2024",
-      description:
-        "I developed and maintained the Smart Content Navigator application for a Big-4 client, achieving 99 percent SLA compliance by architecting a Node.js/Express.js backend and a React.js frontend for efficient data rendering. To support over 2,000 concurrent users during load tests, I scaled system capacity by 50 percent through NGINX load balancing using the Least Connections algorithm. I also migrated the legacy codebase to React Redux Toolkit (RTK), which reduced the average page load time from 5.5 seconds to 1.2 seconds and improved UI responsiveness by 25 percent through optimized asynchronous flows and state management. Finally, I containerized the applications with Docker and migrated them to AWS ECR, cutting deployment time by 25 percent and reducing configuration errors by 20 percent.",
+      highlights: [
+        "Built Smart Content Navigator with React.js and Node.js for a Big Four client, achieving 99% SLA compliance.",
+        "Cut p95 search latency by 60% across 500,000+ documents with Elasticsearch, as measured in JMeter load tests.",
+        "Reduced average PostgreSQL query latency by 20% by analyzing execution plans and adding composite indexes.",
+        "Supported 2,000+ concurrent users in load tests with horizontal autoscaling on Amazon EKS and an Application Load Balancer.",
+      ],
     },
     {
       company: "Wolfx Digital Agency",
       badges: [],
       href: "https://wolfx.io",
       location: "Mumbai, India",
-      title: "DevOps Engineer",
+      title: "Software Engineer Intern (DevOps & Backend)",
       logoUrl: "/wolfx_logo.jpeg",
       start: "Apr 2021",
       end: "Sep 2021",
-      description:
-        "Delivered Customer360, a comprehensive CRM dashboard for a Fortune 500 retail client, which contributed to a 30 percent increase in organic traffic within three months as tracked by AWS Brand Analytics. Leveraged Prisma ORM with PostgreSQL on Supabase to eliminate boilerplate code and streamline database interactions. Optimized API payloads by 35 percent through GraphQL-driven selective fetching and React Query caching, reducing dashboard load time from 2.4 seconds to 1.8 seconds and cutting API response times from 500 ms to 320 ms. Streamlined reporting of web tables by integrating SheetJS and jsPDF to generate Excel and PDF reports dynamically",
+      highlights: [
+        "Built Customer360 for a Fortune 500 retailer, combining customer records in MongoDB and streaming live updates to the CRM dashboard.",
+        "Moved reporting queries to PostgreSQL read replicas to reduce database contention for Spring Boot services.",
+        "Designed 30+ REST APIs in Go for a microservices migration and centralized authentication and rate limiting in an API gateway.",
+      ],
     },
   ],
   education: [
     {
       school: "SUNY at Binghamton",
       href: "https://www.binghamton.edu/occ/",
-      degree: "Masters's Degree of Computer Science (MSCS)",
+      degree: "Master of Science in Computer Science",
       logoUrl: "/bing.jpeg",
       start: "2024",
-      end: "2026",
+      end: "Dec 2026",
     },
     {
       school: "NMIMS University",
       href: "https://www.nmims.edu/",
-      degree: "Bachelor's Degree of Computer Engineering (B-Tech)",
+      degree: "Bachelor of Technology in Computer Engineering",
       logoUrl: "/mpstme_logo.jpeg",
       start: "2016",
-      end: "2021",
+      end: "Aug 2021",
     },
   ],
   projects: [
